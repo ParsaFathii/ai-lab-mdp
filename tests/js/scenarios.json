@@ -1,0 +1,19 @@
+{
+  "$comment": "Shared cross-validation instances for the JS core and the Python reference. Each scenario runs once per applicable method (vi, pi, qs). Scenarios cover the curated defaults plus the parameter corners the README teaches with: the bridge policy flip, the cliff noise escape, high discount, free stays and punishing living costs.",
+  "russell": { "view": "russell", "$note": "the canonical 4x3 world with AIMA-style defaults (gamma 0.9, noise 0.2, living -0.04)" },
+  "bridge": { "view": "bridge", "$note": "short risky bridge vs long safe detour; the optimal route flips around noise 0.17" },
+  "cliff": { "view": "cliff", "$note": "Sutton & Barto's 13-step cliff walk, deterministic by default" },
+  "maze": { "view": "maze", "$note": "serpentine 20-step maze at gamma 0.95 — the scaling story" },
+  "russell-g05": { "view": "russell", "gamma": 0.5, "$note": "short horizon: the far goal is barely worth reaching" },
+  "russell-g99": { "view": "russell", "gamma": 0.99, "$note": "near-undiscounted: the slowest convergence of the set" },
+  "russell-n0": { "view": "russell", "noise": 0.0, "$note": "deterministic transitions: shortest path wins" },
+  "russell-n04": { "view": "russell", "noise": 0.4, "$note": "maximum slip: the safe left route becomes optimal" },
+  "russell-liv0": { "view": "russell", "living": 0.0, "$note": "free stays: only terminal rewards drive the values" },
+  "russell-liv1": { "view": "russell", "living": -1.0, "$note": "punishing steps: value collapses towards the negative living cost" },
+  "bridge-n017": { "view": "bridge", "noise": 0.17, "$note": "exactly at the measured flip point between the two routes" },
+  "bridge-liv005": { "view": "bridge", "living": -0.05, "$note": "expensive steps push the crossover to a higher noise" },
+  "cliff-n02": { "view": "cliff", "noise": 0.2, "$note": "the optimal policy flees the cliff edge" },
+  "cliff-n04": { "view": "cliff", "noise": 0.4, "$note": "extreme slip on the cliff" },
+  "maze-n02": { "view": "maze", "noise": 0.2, "$note": "the serpentine maze under slip" },
+  "maze-g09": { "view": "maze", "gamma": 0.9, "$note": "the far goal is nearly worthless at gamma 0.9" }
+}
